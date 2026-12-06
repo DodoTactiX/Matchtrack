@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0b1110">
+<title>MATCHTRACK</title>
+<style>
+:root{--bg:#09110e;--panel:#111b17;--panel2:#17251e;--line:#283a30;--text:#edf6f0;--muted:#92a69a;--green:#68e6a2;--red:#ff7c7c;--gold:#f3cb72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#1c4932 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.app{max-width:1120px;margin:auto;padding:20px 16px 95px}.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(140deg,#80f5b5,#279c68);display:grid;place-items:center;color:#062014;font-size:23px}.brand h1{font-size:19px;letter-spacing:1.7px;margin:0}.brand small{font-size:10px;color:var(--muted);letter-spacing:1.5px}.tagtop{font-size:10px;color:var(--green);border:1px solid #326b50;padding:6px 9px;border-radius:20px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:#0d1712;border:1px solid var(--line);padding:6px;border-radius:15px;margin-bottom:20px;position:sticky;top:7px;z-index:5;backdrop-filter:blur(12px)}
+.nav button{border:0;background:transparent;color:var(--muted);padding:10px 5px;border-radius:10px;font-weight:750;font-size:12px;cursor:pointer}.nav button span{display:block;font-size:18px;margin-bottom:2px}.nav button.active{background:#1b3929;color:var(--green)}
+.page{display:none}.page.active{display:block}.pagehead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.pagehead h2{margin:0;font-size:24px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--green);font-weight:800}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:15px}.card,.panel{background:linear-gradient(145deg,var(--panel),#101814);border:1px solid var(--line);border-radius:16px}.card{padding:15px}.card small{display:block;color:var(--muted);font-size:11px}.card strong{display:block;font-size:23px;margin-top:6px;letter-spacing:-.5px}.panel{padding:17px;margin-bottom:14px}.panel h3{margin:0 0 12px;font-size:16px}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.gold{color:var(--gold)!important}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.barbg{height:10px;background:#26362d;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#2fa66b,#79f0ae);border-radius:20px;transition:width .2s}
+.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer}.primary{background:var(--green);color:#062014}.secondary{background:#1b2b22;color:#dcebe1;border:1px solid #33493b}.danger{background:#3a2222;color:#ffb0b0;border:1px solid #613333}.small{padding:6px 9px;font-size:11px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:11px}.field label{display:block;font-size:11px;color:#b6c8bc;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#09120e;border:1px solid #2b3d32;border-radius:9px;padding:10px;color:var(--text);font:inherit;min-width:0}.field textarea{min-height:60px;resize:vertical}.seg{display:flex;gap:5px;background:#09120e;border:1px solid var(--line);border-radius:10px;padding:4px}.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:8px;border-radius:7px;font-weight:700}.seg button.active{background:#1c402d;color:var(--green)}
+.bet{padding:13px;border:1px solid var(--line);border-radius:13px;background:#0e1813;margin-bottom:9px}.bettop{display:flex;justify-content:space-between;gap:10px}.teams{font-weight:800}.meta{font-size:11px;color:var(--muted);margin-top:3px}.status{border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800;white-space:nowrap;background:#3d351e;color:var(--gold);height:max-content}.status.won{background:#173c29;color:var(--green)}.status.lost{background:#432323;color:var(--red)}.status.void{background:#28332d;color:#c8d5cc}
+.betstats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:11px}.betstats div{background:#17231c;padding:8px;border-radius:8px}.betstats small{display:block;font-size:9px;color:var(--muted)}.betstats b{font-size:12px}.betfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}.actions{display:flex;gap:5px}.empty{text-align:center;padding:27px 10px;color:var(--muted);font-size:13px}.empty b{display:block;color:var(--text);margin-bottom:5px}
+.milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}.mile{padding:10px;border:1px solid var(--line);border-radius:10px;background:#0d1712}.mile b{display:block;font-size:13px}.mile small{color:var(--muted);font-size:10px}.mile.done{border-color:#3b8b60;background:#153122}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{background:#09120e;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px}.toolbar input{flex:1;min-width:140px}.footnote{font-size:10px;color:#75897c;margin-top:15px;text-align:center}.mission-hero{background:radial-gradient(circle at 90% 10%,#24583a 0,transparent 38%),linear-gradient(145deg,#14271d,#0d1712);border:1px solid #37664a;border-radius:18px;padding:19px;margin-bottom:14px}.mission-kicker{font-size:10px;letter-spacing:1.7px;color:var(--green);font-weight:900}.mission-number{font-size:38px;font-weight:900;letter-spacing:-1.5px;margin:5px 0}.mission-ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.mission-level{border:1px solid var(--line);background:#0d1712;border-radius:13px;padding:12px;min-height:82px}.mission-level small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.mission-level b{display:block;font-size:17px;margin-top:5px}.mission-level.current{border-color:var(--gold);background:#302919;box-shadow:inset 0 0 0 1px #8c7137}.mission-level.done{border-color:#3b8b60;background:#153122}.mission-level.reset{border-color:#8c4141;background:#321c1c}.mission-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mission-history{display:grid;gap:8px}.mission-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#0d1712}.mission-row small{display:block;color:var(--muted);font-size:10px}.mission-actions{display:flex;gap:8px;flex-wrap:wrap}.week-days{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.week-day{border:1px solid var(--line);border-radius:12px;background:#0d1712;padding:12px;min-height:88px}.week-day-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}.week-day-head b{font-size:13px}.week-day-head small{color:var(--muted);font-size:10px}.week-match{font-size:12px;padding:7px 8px;margin-top:5px;background:#19281f;border-radius:8px;overflow-wrap:anywhere}.week-match small{display:block;color:var(--muted);font-size:10px}.week-slots{display:grid;gap:8px}.week-slot{display:grid;grid-template-columns:75px 110px 1fr 85px;gap:8px;align-items:center}.week-slot select,.week-slot input{width:100%;min-width:0;background:#09120e;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px;font:inherit;font-size:12px}.week-slot label{font-size:10px;color:var(--muted)}@media(max-width:760px){.week-days{grid-template-columns:1fr}.week-slot{grid-template-columns:55px 82px 1fr 62px;gap:5px}.week-slot select,.week-slot input{padding:8px 5px;font-size:11px}}@media(max-width:760px){.mission-ladder{grid-template-columns:repeat(2,1fr)}.mission-number{font-size:32px}.mission-form{grid-template-columns:1fr}}
+@media(max-width:760px){.app{padding:14px 11px 90px}.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.card strong{font-size:21px}.nav button{font-size:10px;padding:8px 2px}.nav button span{font-size:17px}.pagehead h2{font-size:21px}.panel{padding:14px}.betstats{grid-template-columns:repeat(2,1fr)}.milestones{grid-template-columns:repeat(2,1fr)}}
+
+.analysis-list{display:grid;gap:9px}.analysis-card{background:#0d1712;border:1px solid var(--line);border-radius:12px;padding:13px}
+.analysis-card-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.analysis-card h4{margin:0 0 4px;font-size:14px}
+.analysis-details{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.analysis-details div{background:#17231c;padding:8px;border-radius:8px;min-width:0}.analysis-details small{display:block;color:var(--muted);font-size:9px}.analysis-details b{font-size:12px;overflow-wrap:anywhere}
+.two-team{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team-box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0d1712}
+.data-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #26362d;font-size:12px}.data-row:last-child{border:0}
+.calendar-item,.odds-item{padding:12px;border:1px solid var(--line);border-radius:11px;background:#0d1712;margin-bottom:8px}
+@media(max-width:760px){.analysis-details{grid-template-columns:repeat(2,1fr)}.two-team{grid-template-columns:1fr}.nav{grid-template-columns:repeat(4,1fr);gap:5px}.nav button{font-size:9px}}
+</style></head>
+<body><main class="app">
+<header class="header"><div class="brand"><div class="logo">⚽</div><div><h1>MATCHTRACK</h1><small>YOUR PRIVATE FOOTBALL JOURNAL · V3</small></div></div><div class="tagtop">PERSONAL EDITION</div></header>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-page="home"><span>⌂</span>HOME</button>
+<button data-page="daily"><span>▦</span>DAILY</button>
+<button data-page="weekly"><span>▣</span>WEEKLY</button>
+<button data-page="mission"><span>◎</span>MISSION</button>
+<button data-page="analysis"><span>◉</span>ANALYSIS</button>
+<button data-page="compare"><span>⇄</span>COMPARE</button>
+<button data-page="calendar"><span>▤</span>CALENDAR</button>
+<button data-page="odds"><span>↗</span>ODDS</button>
+</nav>
+
+<section id="home" class="page active">
+ <div class="pagehead"><div><div class="eyebrow">YOUR OVERVIEW</div><h2>Welcome back.</h2><div class="muted" id="todayLabel"></div></div><button class="btn primary" id="quickAdd">＋ Add bet</button></div>
+ <div class="grid">
+  <div class="card"><small>NET PROFIT / LOSS</small><strong id="homeNet">Rs 0.00</strong></div>
+  <div class="card"><small>TOTAL STAKED</small><strong id="homeStake">Rs 0.00</strong></div>
+  <div class="card"><small>WIN RATE</small><strong id="homeWin">—</strong></div>
+  <div class="card"><small>ROI</small><strong id="homeRoi">—</strong></div>
+ </div>
+ <div class="cols">
+  <div class="panel"><h3>Recent activity</h3><div id="recent"></div></div>
+  <div class="panel"><h3>At a glance</h3><div class="grid" style="grid-template-columns:1fr 1fr;margin:0">
+   <div class="card"><small>WON</small><strong id="homeWins" class="positive">0</strong></div><div class="card"><small>LOST</small><strong id="homeLosses" class="negative">0</strong></div>
+   <div class="card"><small>PENDING</small><strong id="homePending">0</strong></div><div class="card"><small>VOID</small><strong id="homeVoid">0</strong></div>
+  </div><p class="muted" style="margin:14px 0 0">Your overview updates automatically whenever you add or settle a bet.</p></div>
+ </div>
+</section>
+
+<section id="daily" class="page">
+ <div class="pagehead"><div><div class="eyebrow">TODAY'S ACTIVITY</div><h2>Daily tracker</h2><div class="muted" id="dailyDate"></div></div><button class="btn primary" id="dailyAdd">＋ Add bet</button></div>
+ <div class="grid">
+  <div class="card"><small>BET COUNT</small><strong id="dayCount">0</strong></div><div class="card"><small>TODAY'S STAKE</small><strong id="dayStake">Rs 0.00</strong></div><div class="card"><small>DAILY NET P/L</small><strong id="dayNet">Rs 0.00</strong></div><div class="card"><small>SETTLED WINS</small><strong id="dayWins">0</strong></div>
+ </div>
+ <div class="panel"><h3>Today's bets</h3><div id="dailyList"></div></div>
+</section>
+
+<section id="weekly" class="page">
+ <div class="pagehead"><div><div class="eyebrow">ACCUMULATOR CONTROL</div><h2>Weekly parlay</h2><div class="muted" id="weekLabel"></div></div><button class="btn primary" id="weeklyAdd">＋ Add parlay</button></div>
+ <div class="grid">
+  <div class="card"><small>PARLAYS THIS WEEK</small><strong id="weekCount">0</strong></div><div class="card"><small>WEEKLY STAKED</small><strong id="weekStake">Rs 0.00</strong></div><div class="card"><small>WEEKLY NET P/L</small><strong id="weekNet">Rs 0.00</strong></div><div class="card"><small>WEEKLY RECORD</small><strong id="weekRecord">0W–0L</strong></div>
+ </div>
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px"><h3 style="margin:0">10-match weekly planner</h3><span class="eyebrow">MON–SUN</span></div>
+  <p class="muted">Add your 10 matches and assign each one to its scheduled day. The week is displayed across all seven days.</p>
+  <form id="weeklyPlanForm">
+   <div class="week-slots" id="weeklySlots"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px"><button class="btn primary" type="submit">Save 10 matches</button><button class="btn secondary" type="button" id="clearWeeklyPlan">Clear planner</button></div>
+  </form>
+ </div>
+ <div class="panel">
+  <h3>Seven-day match schedule</h3>
+  <div class="week-days" id="weeklyDayGrid"></div>
+ </div>
+ <div class="panel"><h3>This week's accumulators</h3><div id="weeklyList"></div><p class="footnote">Week runs Monday to Sunday. Only accumulator entries are shown here.</p></div>
+</section>
+
+<section id="mission" class="page">
+ <div class="pagehead"><div><div class="eyebrow">11-STEP CHALLENGE TRACKER</div><h2>100K Mission</h2><div class="muted">Record each completed step. A loss resets the ladder to Level 1.</div></div></div>
+ <div class="mission-hero">
+  <div class="mission-kicker" id="missionState">MISSION IN PROGRESS</div>
+  <div class="muted" style="margin-top:9px">CURRENT LEVEL</div>
+  <div class="mission-number" id="missionCurrentStake">Rs 100</div>
+  <div class="muted" id="missionLevelText">Level 1 of 11 · Starting step</div>
+  <div class="barbg" style="height:12px;margin-top:17px"><div class="bar" id="missionProgressBar"></div></div>
+  <div style="display:flex;justify-content:space-between;margin-top:8px"><span class="muted" id="missionProgressText">0 of 11 levels completed</span><span class="muted">11 levels</span></div>
+ </div>
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><h3 style="margin:0">The doubling ladder</h3><span class="eyebrow">×2 EACH LEVEL</span></div>
+  <div class="mission-ladder" id="missionLadder"></div>
+  <p class="footnote" style="text-align:left">The listed amount is the stake for that level: Rs 100, then Rs 200, Rs 400 and so on. The next level is unlocked only after recording a win. A loss returns the tracker to Level 1.</p>
+ </div>
+ <div class="panel">
+  <h3 id="missionFormTitle">Record a completed level</h3>
+  <form id="missionForm">
+   <div class="field"><label for="missionMatch">MATCH / DESCRIPTION</label><input id="missionMatch" required maxlength="100" placeholder="e.g. Team A vs Team B"></div>
+   <div class="mission-form">
+    <div class="field"><label for="missionOdds">DECIMAL ODDS (OPTIONAL)</label><input id="missionOdds" type="number" min="1.01" step="0.01" placeholder="e.g. 2.00"></div>
+    <div class="field"><label for="missionBookmaker">BOOKMAKER (OPTIONAL)</label><input id="missionBookmaker" maxlength="50" placeholder="Bookmaker"></div>
+   </div>
+   <div class="field"><label for="missionDate">DATE</label><input id="missionDate" type="date" required></div>
+   <div class="field"><label>RESULT</label><div class="seg" id="missionResult"><button type="button" class="active" data-result="Won">Won</button><button type="button" data-result="Lost">Lost</button><button type="button" data-result="Void">Void</button></div></div>
+   <p class="muted" id="missionStakePreview">This entry will be recorded against Level 1 · Rs 100.</p>
+   <button class="btn primary" style="width:100%" id="missionSave">Save level result</button>
+  </form>
+ </div>
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Mission history</h3><span class="muted" id="missionRecordCount">0 entries</span></div>
+  <div class="mission-history" id="missionHistory" style="margin-top:12px"></div>
+  <div class="mission-actions" style="margin-top:12px"><button class="btn secondary" id="missionNew" style="display:none">Start a new mission</button><button class="btn danger small" id="missionClear">Clear mission history</button></div>
+  <p class="footnote" style="text-align:left">This is a personal record-keeping feature only. It does not place bets or recommend wagering. Only record results you have already settled; never chase losses.</p>
+ </div>
+</section>
+
+
+<section id="analysis" class="page">
+ <div class="pagehead"><div><div class="eyebrow">YOUR FOOTBALL THINKING</div><h2>Match analysis</h2><div class="muted">Write down your reasoning before the match, then review it afterwards.</div></div></div>
+ <div class="panel">
+  <h3>New analysis</h3>
+  <form id="analysisForm">
+   <div class="formgrid">
+    <div class="field"><label for="anMatch">MATCH</label><input id="anMatch" required maxlength="120" placeholder="e.g. Arsenal vs Chelsea"></div>
+    <div class="field"><label for="anLeague">LEAGUE / COMPETITION</label><input id="anLeague" maxlength="80" placeholder="e.g. Premier League"></div>
+    <div class="field"><label for="anDate">MATCH DATE</label><input id="anDate" type="date" required></div>
+    <div class="field"><label for="anPick">YOUR PREDICTION</label><input id="anPick" required maxlength="100" placeholder="e.g. Arsenal to win"></div>
+    <div class="field"><label for="anOdds">ODDS (DECIMAL)</label><input id="anOdds" type="number" min="1.01" step="0.01" placeholder="e.g. 1.85"></div>
+    <div class="field"><label for="anBookmaker">BOOKMAKER (OPTIONAL)</label><input id="anBookmaker" maxlength="60" placeholder="Bookmaker"></div>
+   </div>
+   <div class="field"><label for="anReasons">WHY DO YOU THINK IT WILL HAPPEN?</label><textarea id="anReasons" placeholder="Your main reasons: form, matchup, motivation, playing style..."></textarea></div>
+   <div class="formgrid">
+    <div class="field"><label for="anForm">RECENT FORM</label><textarea id="anForm" placeholder="Last 5–10 matches, home/away form..."></textarea></div>
+    <div class="field"><label for="anH2H">HEAD-TO-HEAD</label><textarea id="anH2H" placeholder="Previous meetings and relevant patterns..."></textarea></div>
+    <div class="field"><label for="anAbsences">INJURIES / SUSPENSIONS</label><textarea id="anAbsences" placeholder="Important absences or doubts..."></textarea></div>
+    <div class="field"><label for="anRisks">RISKS / WHAT COULD GO WRONG?</label><textarea id="anRisks" placeholder="Weaknesses, uncertainty, alternative outcomes..."></textarea></div>
+   </div>
+   <div class="formgrid">
+    <div class="field"><label for="anConfidence">CONFIDENCE (1–10)</label><select id="anConfidence"><option value="">Choose confidence</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+    <div class="field"><label for="anDecision">FINAL VIEW</label><select id="anDecision"><option>Research only</option><option>Consider</option><option>Pass</option></select></div>
+   </div>
+   <button class="btn primary" type="submit">Save analysis</button>
+  </form>
+ </div>
+ <div class="panel"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3 style="margin:0">Analysis history</h3><span class="muted" id="analysisCount">0 records</span></div><div id="analysisList" class="analysis-list" style="margin-top:12px"></div></div>
+</section>
+
+<section id="compare" class="page">
+ <div class="pagehead"><div><div class="eyebrow">SIDE-BY-SIDE REVIEW</div><h2>Team comparison</h2><div class="muted">Enter figures from a source you trust. MATCHTRACK calculates simple comparisons.</div></div></div>
+ <div class="panel">
+  <form id="compareForm">
+   <div class="two-team">
+    <div class="team-box"><h3>Team A</h3>
+     <div class="field"><label for="teamA">TEAM NAME</label><input id="teamA" required placeholder="Team A"></div>
+     <div class="formgrid"><div class="field"><label for="aPlayed">PLAYED</label><input id="aPlayed" type="number" min="0" value="0"></div><div class="field"><label for="aWins">WINS</label><input id="aWins" type="number" min="0" value="0"></div><div class="field"><label for="aDraws">DRAWS</label><input id="aDraws" type="number" min="0" value="0"></div><div class="field"><label for="aLosses">LOSSES</label><input id="aLosses" type="number" min="0" value="0"></div><div class="field"><label for="aGF">GOALS FOR</label><input id="aGF" type="number" min="0" value="0"></div><div class="field"><label for="aGA">GOALS AGAINST</label><input id="aGA" type="number" min="0" value="0"></div></div>
+     <div class="field"><label for="aVenue">HOME / AWAY NOTES</label><textarea id="aVenue" placeholder="Home or away performance..."></textarea></div>
+    </div>
+    <div class="team-box"><h3>Team B</h3>
+     <div class="field"><label for="teamB">TEAM NAME</label><input id="teamB" required placeholder="Team B"></div>
+     <div class="formgrid"><div class="field"><label for="bPlayed">PLAYED</label><input id="bPlayed" type="number" min="0" value="0"></div><div class="field"><label for="bWins">WINS</label><input id="bWins" type="number" min="0" value="0"></div><div class="field"><label for="bDraws">DRAWS</label><input id="bDraws" type="number" min="0" value="0"></div><div class="field"><label for="bLosses">LOSSES</label><input id="bLosses" type="number" min="0" value="0"></div><div class="field"><label for="bGF">GOALS FOR</label><input id="bGF" type="number" min="0" value="0"></div><div class="field"><label for="bGA">GOALS AGAINST</label><input id="bGA" type="number" min="0" value="0"></div></div>
+     <div class="field"><label for="bVenue">HOME / AWAY NOTES</label><textarea id="bVenue" placeholder="Home or away performance..."></textarea></div>
+    </div>
+   </div>
+   <div class="field"><label for="compareNotes">OTHER NOTES / HEAD-TO-HEAD</label><textarea id="compareNotes" placeholder="Add context that the figures do not show..."></textarea></div>
+   <button class="btn primary" type="submit">Save comparison</button>
+  </form>
+ </div>
+ <div class="panel"><h3>Saved comparisons</h3><div id="compareList"></div></div>
+</section>
+
+<section id="calendar" class="page">
+ <div class="pagehead"><div><div class="eyebrow">FIXTURE ORGANISER</div><h2>Match calendar</h2><div class="muted">Keep a personal list of fixtures you want to follow.</div></div></div>
+ <div class="panel"><h3>Add a fixture</h3>
+  <form id="calendarForm">
+   <div class="formgrid">
+    <div class="field"><label for="calMatch">MATCH</label><input id="calMatch" required placeholder="Home team vs Away team"></div>
+    <div class="field"><label for="calLeague">LEAGUE / COMPETITION</label><input id="calLeague" placeholder="Competition"></div>
+    <div class="field"><label for="calDate">DATE</label><input id="calDate" type="date" required></div>
+    <div class="field"><label for="calTime">KICK-OFF TIME</label><input id="calTime" type="time"></div>
+   </div>
+   <div class="field"><label for="calNotes">NOTES</label><textarea id="calNotes" placeholder="Optional notes"></textarea></div>
+   <button class="btn primary" type="submit">Save fixture</button>
+  </form>
+ </div>
+ <div class="panel"><h3>Upcoming and saved fixtures</h3><div id="calendarList"></div></div>
+</section>
+
+<section id="odds" class="page">
+ <div class="pagehead"><div><div class="eyebrow">PRICE HISTORY</div><h2>Odds tracker</h2><div class="muted">Record odds from different bookmakers and compare the prices you have checked.</div></div></div>
+ <div class="panel"><h3>Record an odds quote</h3>
+  <form id="oddsForm">
+   <div class="formgrid">
+    <div class="field"><label for="odMatch">MATCH</label><input id="odMatch" required placeholder="e.g. Team A vs Team B"></div>
+    <div class="field"><label for="odSelection">SELECTION / MARKET</label><input id="odSelection" required placeholder="e.g. Team A win"></div>
+    <div class="field"><label for="odBookmaker">BOOKMAKER</label><input id="odBookmaker" required placeholder="Bookmaker name"></div>
+    <div class="field"><label for="odPrice">DECIMAL ODDS</label><input id="odPrice" type="number" min="1.01" step="0.01" required placeholder="e.g. 1.85"></div>
+    <div class="field"><label for="odDate">DATE CHECKED</label><input id="odDate" type="date" required></div>
+    <div class="field"><label for="odTime">TIME CHECKED</label><input id="odTime" type="time"></div>
+   </div>
+   <button class="btn primary" type="submit">Save odds quote</button>
+  </form>
+ </div>
+ <div class="panel"><h3>Saved odds quotes</h3><div id="oddsList"></div></div>
+</section>
+
+<section id="add" class="page">
+ <div class="pagehead"><div><div class="eyebrow">BET ENTRY</div><h2 id="formHeading">Add a bet</h2><div class="muted">Record a single or accumulator in Rs.</div></div></div>
+ <div class="panel" style="max-width:650px">
+ <form id="betForm">
+  <div class="field"><label>BET TYPE</label><div class="seg"><button type="button" class="active" data-type="Single">Single</button><button type="button" data-type="Accumulator">Accumulator</button></div></div>
+  <div class="field"><label for="match">MATCH / PARLAY DESCRIPTION</label><input id="match" required placeholder="e.g. Arsenal vs Chelsea"></div>
+  <div class="field"><label for="selection">SELECTION / LEGS / NOTES</label><textarea id="selection" placeholder="e.g. Arsenal win · Over 2.5 goals"></textarea></div>
+  <div class="formgrid"><div class="field"><label for="odds">TOTAL DECIMAL ODDS</label><input id="odds" type="number" min="1.01" step="0.01" required placeholder="2.50"></div><div class="field"><label for="stake">STAKE (Rs)</label><input id="stake" type="number" min="0.01" step="0.01" required placeholder="200"></div>
+  <div class="field"><label for="bookmaker">BOOKMAKER</label><input id="bookmaker" list="booklist" placeholder="Bookmaker name"><datalist id="booklist"><option>Bet365</option><option>1xBet</option><option>William Hill</option><option>Other</option></datalist></div><div class="field"><label for="betDate">DATE PLACED</label><input id="betDate" type="date" required></div></div>
+  <div class="field"><label for="status">RESULT / STATUS</label><select id="status"><option>Pending</option><option>Won</option><option>Lost</option><option>Void</option></select></div>
+  <p class="muted" id="preview">Potential return: Rs 0.00 · Potential profit: Rs 0.00</p>
+  <button class="btn primary" style="width:100%" id="saveBet">Save bet</button><button class="btn secondary" type="button" id="cancelEdit" style="width:100%;margin-top:8px;display:none">Cancel edit</button>
+ </form></div>
+</section>
+<div class="panel" id="allRecordsPanel" style="margin-top:4px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">All betting records</h3><button class="btn secondary small" id="export">Export CSV ↓</button></div><div class="toolbar" style="margin-top:12px"><input id="search" placeholder="Search match or bookmaker"><select id="filter"><option>All</option><option>Pending</option><option>Won</option><option>Lost</option><option>Void</option></select></div><div id="allList"></div></div>
+<div class="footnote">MATCHTRACK · Your records are saved in this browser on this device. Export CSV backups regularly. Team statistics, fixtures and odds are manual entries in this version; live automatic feeds need a connected data provider.</div>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id),KEY='matchtrack_bets_v2',TARGET='matchtrack_target_v2';let bets=[],type='Single',editing=null,origin='home';const WEEKPLAN='matchtrack_weekly_10match_plan_v1';let weeklyPlan=[];try{weeklyPlan=JSON.parse(localStorage.getItem(WEEKPLAN)||'[]');if(!Array.isArray(weeklyPlan))weeklyPlan=[]}catch(e){weeklyPlan=[]}const weekDayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];const datePlus=(ds,n)=>{let d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};try{bets=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(bets))bets=[]}catch(e){bets=[]}
+const ANALYSIS_KEY='matchtrack_analysis_v1',COMPARE_KEY='matchtrack_comparisons_v1',CAL_KEY='matchtrack_calendar_v1',ODDS_KEY='matchtrack_odds_v1';
+function loadLocal(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+let analyses=loadLocal(ANALYSIS_KEY),comparisons=loadLocal(COMPARE_KEY),fixtures=loadLocal(CAL_KEY),oddsQuotes=loadLocal(ODDS_KEY);
+function saveLocal(k,v){localStorage.setItem(k,JSON.stringify(v))}
+let target=Number(localStorage.getItem(TARGET)||100000);const MISSION='matchtrack_11level_mission_v1';let mission={level:1,completed:false,history:[]};try{const saved=JSON.parse(localStorage.getItem(MISSION)||'null');if(saved&&Array.isArray(saved.history))mission={level:Math.min(11,Math.max(1,Number(saved.level)||1)),completed:!!saved.completed,history:saved.history}}catch(e){}const missionStakes=Array.from({length:11},(_,i)=>100*Math.pow(2,i));const saveMission=()=>localStorage.setItem(MISSION,JSON.stringify(mission));const money=n=>'Rs '+Number(n||0).toLocaleString('en-MU',{minimumFractionDigits:2,maximumFractionDigits:2});const dstr=d=>{let x=new Date(d+'T12:00:00');return x.toLocaleDateString('en-MU',{day:'numeric',month:'short',year:'numeric'})};const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const monday=ds=>{let d=new Date(ds+'T12:00:00');let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const inWeek=ds=>ds>=monday(today())&&ds<=today();const profit=b=>b.status==='Won'?b.stake*(b.odds-1):b.status==='Lost'?-b.stake:0;const settled=b=>['Won','Lost','Void'].includes(b.status);function persist(){localStorage.setItem(KEY,JSON.stringify(bets))}
+function show(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('allRecordsPanel').style.display=['home','daily','weekly'].includes(page)?'block':'none';if(page==='add')$('allRecordsPanel').style.display='none';if(page==='home'||page==='daily'||page==='weekly'||page==='mission')render();if(page==='analysis')renderAnalyses();if(page==='compare')renderComparisons();if(page==='calendar')renderCalendar();if(page==='odds')renderOdds();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.page));function openAdd(which){origin=which;editing=null;resetForm();show('add')}
+$('quickAdd').onclick=()=>openAdd('home');$('dailyAdd').onclick=()=>openAdd('daily');$('weeklyAdd').onclick=()=>{type='Accumulator';openAdd('weekly');setType('Accumulator')};
+function setType(t){type=t;document.querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('active',b.dataset.type===t))}
+document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>setType(b.dataset.type));
+function resetForm(){ $('betForm').reset();$('betDate').value=today();setType(origin==='weekly'?'Accumulator':'Single');$('formHeading').textContent=editing?'Edit bet':'Add a bet';$('saveBet').textContent=editing?'Update bet':'Save bet';$('cancelEdit').style.display=editing?'block':'none';preview()}
+function preview(){let s=Number($('stake').value)||0,o=Number($('odds').value)||0;$('preview').textContent='Potential return: '+money(s*o)+' · Potential profit: '+money(s*(o-1))}
+$('stake').oninput=preview;$('odds').oninput=preview;$('cancelEdit').onclick=()=>{editing=null;show(origin);resetForm()};
+$('betForm').onsubmit=e=>{e.preventDefault();let s=Number($('stake').value),o=Number($('odds').value);if(!(s>0&&o>=1.01)){alert('Enter a stake above zero and decimal odds of at least 1.01.');return}let item={id:editing||String(Date.now()),type,match:$('match').value.trim(),selection:$('selection').value.trim(),odds:o,stake:s,bookmaker:$('bookmaker').value.trim()||'Not specified',date:$('betDate').value,status:$('status').value};if(editing)bets=bets.map(b=>b.id===editing?item:b);else bets.unshift(item);persist();editing=null;show(origin);};
+function edit(id){let b=bets.find(x=>x.id===id);if(!b)return;editing=id;origin='home';show('add');$('match').value=b.match;$('selection').value=b.selection;$('odds').value=b.odds;$('stake').value=b.stake;$('bookmaker').value=b.bookmaker;$('betDate').value=b.date;$('status').value=b.status;setType(b.type);$('formHeading').textContent='Edit bet';$('saveBet').textContent='Update bet';$('cancelEdit').style.display='block';preview()}
+function del(id){if(!confirm('Delete this record from this device?'))return;bets=bets.filter(b=>b.id!==id);persist();render()}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(b){let p=profit(b),ret=b.status==='Won'?b.stake*b.odds:b.status==='Void'?b.stake:0;return `<article class="bet"><div class="bettop"><div><div class="teams">${safe(b.match)}</div><div class="meta">${safe(b.type)} · ${dstr(b.date)} · ${safe(b.bookmaker)}</div>${b.selection?`<div class="meta">${safe(b.selection)}</div>`:''}</div><span class="status ${b.status.toLowerCase()}">${safe(b.status)}</span></div><div class="betstats"><div><small>STAKE</small><b>${money(b.stake)}</b></div><div><small>ODDS</small><b>${Number(b.odds).toFixed(2)}</b></div><div><small>RETURN</small><b>${money(ret)}</b></div><div><small>NET P/L</small><b class="${p>0?'positive':p<0?'negative':''}">${b.status==='Pending'?'Pending':money(p)}</b></div></div><div class="betfoot"><span class="meta">${b.status==='Pending'?'Awaiting result':b.status==='Void'?'Stake returned · excluded from ROI':'Settled'}</span><div class="actions"><button class="btn secondary small" data-edit="${safe(b.id)}">Edit</button><button class="btn danger small" data-del="${safe(b.id)}">Delete</button></div></div></article>`}
+function fillList(id,list){$(id).innerHTML=list.length?list.map(card).join(''):'<div class="empty"><b>No records yet</b>Your matching bets will appear here.</div>';$(id).querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));$(id).querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>del(b.dataset.del))}
+function setVal(id,v,cls){$(id).textContent=v;$(id).className=cls||''}
+function renderWeeklyPlanner(){
+ const start=monday(today());
+ $('weeklySlots').innerHTML=Array.from({length:10},(_,i)=>{
+  const item=weeklyPlan[i]||{day:i%7,match:'',odds:''};
+  return `<div class="week-slot"><label>MATCH ${String(i+1).padStart(2,'0')}</label><select id="wpDay${i}" aria-label="Day for match ${i+1}">${weekDayNames.map((d,n)=>`<option value="${n}" ${Number(item.day)===n?'selected':''}>${d}</option>`).join('')}</select><input id="wpMatch${i}" maxlength="100" value="${safe(item.match||'')}" placeholder="Match ${i+1}" aria-label="Match ${i+1}"><input id="wpOdds${i}" type="number" min="1.01" step="0.01" value="${safe(item.odds||'')}" placeholder="Odds" aria-label="Odds for match ${i+1}" style="display:none"></div>`;
+ }).join('');
+ // Odds are available in the row as a compact optional field on wider screens and below the match on phones.
+ document.querySelectorAll('.week-slot').forEach((row,i)=>{
+  const odds=$('wpOdds'+i);odds.style.display='block';
+ });
+ $('weeklyDayGrid').innerHTML=weekDayNames.map((day,i)=>{
+  const date=datePlus(start,i),matches=weeklyPlan.filter(m=>Number(m.day)===i&&String(m.match||'').trim());
+  return `<div class="week-day"><div class="week-day-head"><b>${day}</b><small>${dstr(date)}</small></div>${matches.length?matches.map(m=>`<div class="week-match">${safe(m.match)}${m.odds?`<small>Odds: ${safe(m.odds)}</small>`:''}</div>`).join(''):'<div class="muted">No matches assigned</div>'}</div>`;
+ }).join('');
+}
+$('weeklyPlanForm').onsubmit=e=>{
+ e.preventDefault();
+ weeklyPlan=Array.from({length:10},(_,i)=>({day:Number($('wpDay'+i).value),match:$('wpMatch'+i).value.trim(),odds:$('wpOdds'+i).value.trim()}));
+ localStorage.setItem(WEEKPLAN,JSON.stringify(weeklyPlan));
+ renderWeeklyPlanner();
+ alert('Your 10-match weekly plan has been saved on this device.');
+};
+$('clearWeeklyPlan').onclick=()=>{
+ if(!confirm('Clear all 10 planned matches for this week?'))return;
+ weeklyPlan=[];localStorage.removeItem(WEEKPLAN);renderWeeklyPlanner();
+};
+let missionResult='Won';
+function renderMission(){
+ const level=Math.min(11,Math.max(1,mission.level)),done=mission.completed;
+ $('missionState').textContent=done?'11 LEVELS COMPLETED ✓':'MISSION IN PROGRESS';
+ $('missionCurrentStake').textContent=done?'COMPLETED':money(missionStakes[level-1]).replace('.00','');
+ $('missionLevelText').textContent=done?'All 11 levels recorded':`Level ${level} of 11 · ${level===1?'Starting step':'Next step unlocked'}`;
+ const completedLevels=done?11:level-1;
+ $('missionProgressBar').style.width=(completedLevels/11*100)+'%';
+ $('missionProgressText').textContent=completedLevels+' of 11 levels completed';
+ $('missionLadder').innerHTML=missionStakes.map((stake,i)=>{
+  const n=i+1,cls=done||n<level?'done':n===level?'current':'';
+  const label=done||n<level?'✓ COMPLETED':n===level?'CURRENT':'LOCKED';
+  return `<div class="mission-level ${cls}"><small>LEVEL ${n} · ${label}</small><b>${money(stake).replace('.00','')}</b></div>`;
+ }).join('');
+ $('missionStakePreview').textContent=done?'Mission completed. Start a new mission to record another attempt.':`This entry will be recorded against Level ${level} · ${money(missionStakes[level-1])}.`;
+ $('missionFormTitle').textContent=done?'Mission completed':'Record Level '+level;
+ $('missionSave').disabled=done;
+ $('missionSave').textContent=done?'Mission completed':'Save level result';
+ $('missionForm').querySelectorAll('input').forEach(el=>el.disabled=done);
+ $('missionResult').querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.dataset.result===missionResult);b.disabled=done});
+ $('missionNew').style.display=done?'inline-block':'none';
+ $('missionRecordCount').textContent=mission.history.length+' entr'+(mission.history.length===1?'y':'ies');
+ $('missionHistory').innerHTML=mission.history.length?mission.history.slice().reverse().map(h=>`<div class="mission-row"><div><b>Level ${h.level} · ${safe(h.match)}</b><small>${safe(h.date)} · ${money(h.stake)}${h.odds?' · Odds '+Number(h.odds).toFixed(2):''}${h.bookmaker?' · '+safe(h.bookmaker):''}</small></div><span class="status ${h.result.toLowerCase()}">${h.result==='Won'?'WON':h.result==='Lost'?'LOST':'VOID'}</span></div>`).join(''):'<div class="empty"><b>No mission entries yet</b>Your recorded levels will appear here.</div>';
+}
+$('missionResult').querySelectorAll('button').forEach(b=>b.onclick=()=>{missionResult=b.dataset.result;$('missionResult').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))});
+$('missionDate').value=today();
+$('missionForm').onsubmit=e=>{
+ e.preventDefault();if(mission.completed)return;
+ const level=mission.level,stake=missionStakes[level-1],match=$('missionMatch').value.trim();
+ const odds=$('missionOdds').value?Number($('missionOdds').value):null;
+ if(!match){alert('Enter a match or description.');return}
+ if(odds!==null&&!(odds>=1.01)){alert('Enter valid decimal odds, or leave the field blank.');return}
+ mission.history.push({id:String(Date.now()),level,stake,match,odds,bookmaker:$('missionBookmaker').value.trim(),date:$('missionDate').value,result:missionResult});
+ if(missionResult==='Won'){if(level===11){mission.completed=true}else{mission.level=level+1}}
+ else if(missionResult==='Lost'){mission.level=1;mission.completed=false}
+ // A void result is logged but does not advance or reset the ladder.
+ saveMission();$('missionForm').reset();$('missionDate').value=today();missionResult='Won';
+ $('missionResult').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.result==='Won'));
+ renderMission();
+};
+$('missionNew').onclick=()=>{if(!confirm('Start a fresh 11-level mission? Your previous mission history will remain visible.'))return;mission.level=1;mission.completed=false;saveMission();renderMission()};
+$('missionClear').onclick=()=>{if(!confirm('Clear all 100K Mission history and reset to Level 1? This cannot be undone.'))return;mission={level:1,completed:false,history:[]};saveMission();renderMission()};
+
+function removeLocalItem(arr,key,id,renderFn){if(!confirm('Delete this saved item?'))return;const next=arr.filter(x=>x.id!==id);arr.splice(0,arr.length,...next);saveLocal(key,arr);renderFn()}
+function renderAnalyses(){
+ $('analysisCount').textContent=analyses.length+' record'+(analyses.length===1?'':'s');
+ $('analysisList').innerHTML=analyses.length?analyses.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(a=>`<article class="analysis-card">
+  <div class="analysis-card-head"><div><h4>${safe(a.match)}</h4><div class="meta">${safe(a.league||'Competition not entered')} · ${dstr(a.date)}</div><div class="meta">Prediction: <b>${safe(a.pick)}</b>${a.odds?' · Odds '+Number(a.odds).toFixed(2):''}${a.bookmaker?' · '+safe(a.bookmaker):''}</div></div><span class="status ${a.result==='Correct'?'won':a.result==='Incorrect'?'lost':a.result==='Void'?'void':''}">${safe(a.result||'Pending')}</span></div>
+  <div class="analysis-details"><div><small>CONFIDENCE</small><b>${a.confidence||'—'}/10</b></div><div><small>FINAL VIEW</small><b>${safe(a.decision||'—')}</b></div><div><small>ACTUAL SCORE</small><b>${safe(a.score||'Not entered')}</b></div></div>
+  ${a.reasons?`<p class="meta"><b>Reasons:</b> ${safe(a.reasons)}</p>`:''}
+  ${a.review?`<p class="meta"><b>Post-match review:</b> ${safe(a.review)}</p>`:''}
+  <div class="betfoot"><span class="meta">Saved analysis</span><div class="actions"><button class="btn secondary small" data-result-analysis="${safe(a.id)}">Update result</button><button class="btn danger small" data-delete-analysis="${safe(a.id)}">Delete</button></div></div>
+ </article>`).join(''):'<div class="empty"><b>No match analyses yet</b>Save your reasoning before a match, then return to record what happened.</div>';
+ $('analysisList').querySelectorAll('[data-result-analysis]').forEach(b=>b.onclick=()=>updateAnalysisResult(b.dataset.resultAnalysis));
+ $('analysisList').querySelectorAll('[data-delete-analysis]').forEach(b=>b.onclick=()=>removeLocalItem(analyses,ANALYSIS_KEY,b.dataset.deleteAnalysis,renderAnalyses));
+}
+function updateAnalysisResult(id){
+ const a=analyses.find(x=>x.id===id);if(!a)return;
+ const result=prompt('Enter result: Pending, Correct, Incorrect or Void',a.result||'Pending');if(result===null)return;
+ const allowed=['Pending','Correct','Incorrect','Void'];if(!allowed.includes(result)){alert('Use Pending, Correct, Incorrect or Void.');return}
+ const score=prompt('Actual score (optional), e.g. 2-1',a.score||'');if(score===null)return;
+ const review=prompt('What did you get right or overlook? (optional)',a.review||'');if(review===null)return;
+ a.result=result;a.score=score.trim();a.review=review.trim();saveLocal(ANALYSIS_KEY,analyses);renderAnalyses();
+}
+$('analysisForm').onsubmit=e=>{
+ e.preventDefault();const odds=$('anOdds').value?Number($('anOdds').value):null;
+ if(odds!==null&&odds<1.01){alert('Enter decimal odds of at least 1.01.');return}
+ analyses.unshift({id:String(Date.now()),match:$('anMatch').value.trim(),league:$('anLeague').value.trim(),date:$('anDate').value,pick:$('anPick').value.trim(),odds,bookmaker:$('anBookmaker').value.trim(),reasons:$('anReasons').value.trim(),form:$('anForm').value.trim(),h2h:$('anH2H').value.trim(),absences:$('anAbsences').value.trim(),risks:$('anRisks').value.trim(),confidence:$('anConfidence').value,decision:$('anDecision').value,result:'Pending',score:'',review:''});
+ saveLocal(ANALYSIS_KEY,analyses);$('analysisForm').reset();$('anDate').value=today();renderAnalyses();alert('Analysis saved on this device.');
+};
+function teamStats(prefix){
+ const n=id=>Number($(prefix+id).value)||0;
+ return {played:n('Played'),wins:n('Wins'),draws:n('Draws'),losses:n('Losses'),gf:n('GF'),ga:n('GA'),venue:$((prefix==='a'?'aVenue':'bVenue')).value.trim()};
+}
+function renderComparisons(){
+ $('compareList').innerHTML=comparisons.length?comparisons.map(c=>`<div class="analysis-card"><div class="two-team"><div><h4>${safe(c.a.name)}</h4><div class="data-row"><span>Record</span><b>${c.a.wins}W ${c.a.draws}D ${c.a.losses}L</b></div><div class="data-row"><span>Goals for / against</span><b>${c.a.gf} / ${c.a.ga}</b></div><div class="data-row"><span>Goal difference</span><b>${c.a.gf-c.a.ga}</b></div><div class="data-row"><span>Points per game</span><b>${c.a.played?((c.a.wins*3+c.a.draws)/c.a.played).toFixed(2):'—'}</b></div></div><div><h4>${safe(c.b.name)}</h4><div class="data-row"><span>Record</span><b>${c.b.wins}W ${c.b.draws}D ${c.b.losses}L</b></div><div class="data-row"><span>Goals for / against</span><b>${c.b.gf} / ${c.b.ga}</b></div><div class="data-row"><span>Goal difference</span><b>${c.b.gf-c.b.ga}</b></div><div class="data-row"><span>Points per game</span><b>${c.b.played?((c.b.wins*3+c.b.draws)/c.b.played).toFixed(2):'—'}</b></div></div></div>${c.notes?`<p class="meta">${safe(c.notes)}</p>`:''}<div class="betfoot"><span class="meta">${dstr(c.date)}</span><button class="btn danger small" data-delete-compare="${safe(c.id)}">Delete</button></div></div>`).join(''):'<div class="empty"><b>No comparisons saved</b>Enter the figures for both teams to create a side-by-side view.</div>';
+ $('compareList').querySelectorAll('[data-delete-compare]').forEach(b=>b.onclick=()=>removeLocalItem(comparisons,COMPARE_KEY,b.dataset.deleteCompare,renderComparisons));
+}
+$('compareForm').onsubmit=e=>{
+ e.preventDefault();const a=teamStats('a'),b=teamStats('b');a.name=$('teamA').value.trim();b.name=$('teamB').value.trim();
+ if(a.wins+a.draws+a.losses>a.played||b.wins+b.draws+b.losses>b.played){alert('Wins + draws + losses cannot exceed matches played.');return}
+ comparisons.unshift({id:String(Date.now()),date:today(),a,b,notes:$('compareNotes').value.trim()});saveLocal(COMPARE_KEY,comparisons);$('compareForm').reset();['a','b'].forEach(p=>['Played','Wins','Draws','Losses','GF','GA'].forEach(k=>$(p+k).value=0));renderComparisons();alert('Comparison saved on this device.');
+};
+function renderCalendar(){
+ fixtures.sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||''));
+ $('calendarList').innerHTML=fixtures.length?fixtures.map(f=>`<div class="calendar-item"><div class="analysis-card-head"><div><h4>${safe(f.match)}</h4><div class="meta">${safe(f.league||'Competition not entered')} · ${dstr(f.date)} ${f.time?'· '+safe(f.time):''}</div>${f.notes?`<div class="meta">${safe(f.notes)}</div>`:''}</div><button class="btn danger small" data-delete-fixture="${safe(f.id)}">Delete</button></div></div>`).join(''):'<div class="empty"><b>No fixtures saved</b>Add matches you want to follow. Live fixture feeds are not connected yet.</div>';
+ $('calendarList').querySelectorAll('[data-delete-fixture]').forEach(b=>b.onclick=()=>removeLocalItem(fixtures,CAL_KEY,b.dataset.deleteFixture,renderCalendar));
+}
+$('calendarForm').onsubmit=e=>{e.preventDefault();fixtures.push({id:String(Date.now()),match:$('calMatch').value.trim(),league:$('calLeague').value.trim(),date:$('calDate').value,time:$('calTime').value,notes:$('calNotes').value.trim()});saveLocal(CAL_KEY,fixtures);$('calendarForm').reset();$('calDate').value=today();renderCalendar();};
+function renderOdds(){
+ const grouped=oddsQuotes.slice().sort((a,b)=>Number(b.price)-Number(a.price));
+ $('oddsList').innerHTML=grouped.length?grouped.map(q=>`<div class="odds-item"><div class="analysis-card-head"><div><h4>${safe(q.match)}</h4><div class="meta">${safe(q.selection)} · ${safe(q.bookmaker)}</div><div class="meta">${dstr(q.date)} ${q.time?'· '+safe(q.time):''}</div></div><div style="text-align:right"><div class="eyebrow">DECIMAL ODDS</div><strong style="font-size:22px">${Number(q.price).toFixed(2)}</strong></div></div><div class="betfoot"><span class="meta">Highest saved quote appears first</span><button class="btn danger small" data-delete-odds="${safe(q.id)}">Delete</button></div></div>`).join(''):'<div class="empty"><b>No odds recorded</b>Save prices you see at different bookmakers to compare them here.</div>';
+ $('oddsList').querySelectorAll('[data-delete-odds]').forEach(b=>b.onclick=()=>removeLocalItem(oddsQuotes,ODDS_KEY,b.dataset.deleteOdds,renderOdds));
+}
+$('oddsForm').onsubmit=e=>{e.preventDefault();const price=Number($('odPrice').value);if(price<1.01){alert('Enter decimal odds of at least 1.01.');return}oddsQuotes.unshift({id:String(Date.now()),match:$('odMatch').value.trim(),selection:$('odSelection').value.trim(),bookmaker:$('odBookmaker').value.trim(),price,date:$('odDate').value,time:$('odTime').value});saveLocal(ODDS_KEY,oddsQuotes);$('oddsForm').reset();$('odDate').value=today();renderOdds();};
+
+function render(){let wins=bets.filter(b=>b.status==='Won').length,losses=bets.filter(b=>b.status==='Lost').length,voids=bets.filter(b=>b.status==='Void').length,pending=bets.filter(b=>b.status==='Pending').length,closed=bets.filter(settled),net=closed.reduce((a,b)=>a+profit(b),0),staked=closed.filter(b=>b.status!=='Void').reduce((a,b)=>a+b.stake,0),rate=wins+losses?wins/(wins+losses)*100:null,roi=staked?net/staked*100:null;
+setVal('homeNet',money(net),net>0?'positive':net<0?'negative':'');$('homeStake').textContent=money(bets.reduce((a,b)=>a+b.stake,0));$('homeWin').textContent=rate===null?'—':rate.toFixed(1)+'%';$('homeRoi').textContent=roi===null?'—':roi.toFixed(1)+'%';$('homeWins').textContent=wins;$('homeLosses').textContent=losses;$('homePending').textContent=pending;$('homeVoid').textContent=voids;$('todayLabel').textContent=new Date().toLocaleDateString('en-MU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});fillList('recent',bets.slice(0,4));
+let day=bets.filter(b=>b.date===today()),dayNet=day.filter(settled).reduce((a,b)=>a+profit(b),0);$('dailyDate').textContent=dstr(today());$('dayCount').textContent=day.length;$('dayStake').textContent=money(day.reduce((a,b)=>a+b.stake,0));setVal('dayNet',money(dayNet),dayNet>0?'positive':dayNet<0?'negative':'');$('dayWins').textContent=day.filter(b=>b.status==='Won').length;fillList('dailyList',day);
+let week=bets.filter(b=>b.type==='Accumulator'&&inWeek(b.date)),ww=week.filter(b=>b.status==='Won').length,wl=week.filter(b=>b.status==='Lost').length,wNet=week.filter(settled).reduce((a,b)=>a+profit(b),0);$('weekLabel').textContent='Monday '+dstr(monday(today()))+' – Sunday';$('weekCount').textContent=week.length;$('weekStake').textContent=money(week.reduce((a,b)=>a+b.stake,0));setVal('weekNet',money(wNet),wNet>0?'positive':wNet<0?'negative':'');$('weekRecord').textContent=ww+'W–'+wl+'L';fillList('weeklyList',week);renderWeeklyPlanner();
+renderMission();
+let q=$('search').value.toLowerCase(),f=$('filter').value,filtered=bets.filter(b=>(f==='All'||b.status===f)&&[b.match,b.selection,b.bookmaker,b.type].join(' ').toLowerCase().includes(q));fillList('allList',filtered)}
+$('search').oninput=render;$('filter').onchange=render;
+$('export').onclick=()=>{if(!bets.length){alert('No records to export.');return}let cols=['date','type','match','selection','bookmaker','odds','stake','status','net_profit'];let q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';let csv=[cols.join(','),...bets.map(b=>[b.date,b.type,b.match,b.selection,b.bookmaker,b.odds,b.stake,b.status,profit(b)].map(q).join(','))].join('\n');let url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='matchtrack-records.csv';a.click();URL.revokeObjectURL(url)};
+$('todayLabel').textContent=new Date().toLocaleDateString('en-MU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('betDate').value=today();['anDate','calDate','odDate'].forEach(id=>$(id).value=today());renderWeeklyPlanner();renderMission();renderAnalyses();renderComparisons();renderCalendar();renderOdds();render();
+})();
+</script></body></html>
